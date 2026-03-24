@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio – IT Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent: #00e5a0;
+    --accent2: #7c6aff;
+    --accent3: #ff6a3d;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --card: #13131c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Mono', monospace; background: var(--bg); color: var(--text); overflow-x: hidden; cursor: none; }
+
+  .cursor { width: 12px; height: 12px; background: var(--accent); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s; mix-blend-mode: difference; }
+  .cursor-ring { width: 36px; height: 36px; border: 1px solid var(--accent); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: all 0.15s ease; opacity: 0.5; }
+
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 1000; opacity: 0.4; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; background: rgba(10,10,15,0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: var(--accent); letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta { background: transparent; border: 1px solid var(--accent); color: var(--accent) !important; padding: 8px 20px; font-size: 11px !important; letter-spacing: 2px; text-transform: uppercase; cursor: none; transition: background 0.2s, color 0.2s !important; }
+  .nav-cta:hover { background: var(--accent) !important; color: var(--bg) !important; }
+
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 48px 80px; position: relative; overflow: hidden; }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,229,160,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,160,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+  .hero-glow { position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,229,160,0.08) 0%, transparent 70%); top: -100px; right: -100px; pointer-events: none; }
+  .hero-glow2 { position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(124,106,255,0.06) 0%, transparent 70%); bottom: -50px; left: 20%; pointer-events: none; }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,229,160,0.08); border: 1px solid rgba(0,229,160,0.2); padding: 6px 16px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 32px; animation: fadeUp 0.6s ease forwards; }
+  .badge-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+  .hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(42px, 7vw, 88px); line-height: 0.95; letter-spacing: -3px; margin-bottom: 24px; animation: fadeUp 0.6s 0.1s ease both; }
+  .hero h1 .line2 { color: var(--accent); }
+  .hero h1 .line3 { color: var(--muted); font-weight: 400; font-size: 0.55em; letter-spacing: -1px; display: block; margin-top: 8px; }
+  .hero-desc { max-width: 560px; color: var(--muted); font-size: 14px; line-height: 1.8; margin-bottom: 40px; animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-desc strong { color: var(--text); }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+  .btn-primary { background: var(--accent); color: var(--bg); border: none; padding: 14px 32px; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 1px; cursor: none; text-decoration: none; font-weight: 500; transition: transform 0.2s, box-shadow 0.2s; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,229,160,0.3); }
+  .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 14px 32px; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 1px; cursor: none; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-stats { position: absolute; right: 48px; bottom: 80px; display: flex; flex-direction: column; gap: 24px; animation: fadeUp 0.6s 0.4s ease both; }
+  .stat { text-align: right; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+  .ticker { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 16px 0; overflow: hidden; white-space: nowrap; }
+  .ticker-inner { display: inline-flex; gap: 48px; animation: ticker 20s linear infinite; }
+  .ticker-item { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+  .ticker-item::before { content: '◆'; color: var(--accent); font-size: 8px; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  section { padding: 100px 48px; }
+  .section-label { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+  .section-label::after { content: ''; height: 1px; width: 60px; background: var(--accent); opacity: 0.4; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 48px); font-weight: 800; letter-spacing: -2px; margin-bottom: 60px; line-height: 1.1; }
+
+  #skills { background: var(--surface); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2px; }
+  .skill-card { background: var(--card); padding: 32px; border: 1px solid var(--border); position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
+  .skill-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--card-accent, var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .skill-card:hover { border-color: var(--card-accent, var(--accent)); transform: translateY(-4px); }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+  .skill-card h3 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+  .skill-card p { font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag { font-size: 10px; letter-spacing: 1px; padding: 4px 10px; border: 1px solid var(--border); color: var(--muted); text-transform: uppercase; }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+  .project-card { background: var(--card); border: 1px solid var(--border); padding: 32px; position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s; display: flex; flex-direction: column; }
+  .project-card:hover { border-color: var(--accent2); transform: translateY(-4px); }
+  .project-num { font-family: 'Syne', sans-serif; font-size: 64px; font-weight: 800; color: rgba(255,255,255,0.03); position: absolute; top: 8px; right: 16px; line-height: 1; }
+  .project-type { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent2); margin-bottom: 12px; }
+  .project-card h3 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 12px; line-height: 1.2; }
+  .project-card p { font-size: 12px; color: var(--muted); line-height: 1.8; flex: 1; }
+  .project-footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .project-stack { display: flex; gap: 8px; flex-wrap: wrap; }
+  .stack-tag { font-size: 10px; padding: 3px 8px; background: rgba(124,106,255,0.1); color: var(--accent2); border: 1px solid rgba(124,106,255,0.2); }
+  .project-link { font-size: 11px; color: var(--accent); text-decoration: none; letter-spacing: 1px; transition: opacity 0.2s; }
+  .project-link:hover { opacity: 0.7; }
+
+  #experience { background: var(--surface); }
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent); }
+  .timeline-item { position: relative; margin-bottom: 48px; }
+  .timeline-dot { position: absolute; left: -47px; top: 6px; width: 14px; height: 14px; border: 2px solid var(--accent); background: var(--bg); border-radius: 50%; }
+  .timeline-dot.purple { border-color: var(--accent2); }
+  .timeline-date { font-size: 10px; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; }
+  .timeline-item h3 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .timeline-company { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .timeline-desc { font-size: 12px; color: var(--muted); line-height: 1.8; max-width: 600px; }
+
+  #contact { text-align: center; position: relative; overflow: hidden; }
+  #contact::before { content: ''; position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(0,229,160,0.05) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .contact-content { position: relative; z-index: 2; }
+  .contact-email { font-family: 'Syne', sans-serif; font-size: clamp(20px, 4vw, 42px); font-weight: 800; letter-spacing: -1px; color: var(--text); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 4px; transition: color 0.2s; display: inline-block; margin: 24px 0 40px; }
+  .contact-email:hover { color: var(--accent); }
+  .social-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+  .social-link { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 10px 20px; border: 1px solid var(--border); transition: color 0.2s, border-color 0.2s; }
+  .social-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  footer { padding: 24px 48px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">[Your<span>Name</span>]</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span>Available for work · Canberra, ACT</div>
+    <h1>IT Support<br><span class="line2">&amp; Automation</span><span class="line3">Web Dev · Data Analysis · AI Workflows</span></h1>
+    <p class="hero-desc"><strong>IT professional based in Canberra</strong> with a Bachelor of IT and currently finishing a Master's degree. I build websites, automate workflows with AI, analyse data, and keep systems running — all in one.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work →</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Skills Stack</div></div>
+    <div class="stat"><div class="stat-num">2</div><div class="stat-label">Degrees</div></div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">ICT Support</span><span class="ticker-item">Web Development</span><span class="ticker-item">AI Agents</span><span class="ticker-item">Make &amp; Zapier</span><span class="ticker-item">Data Analysis</span><span class="ticker-item">SEO</span><span class="ticker-item">Digital Marketing</span><span class="ticker-item">Python</span><span class="ticker-item">Network Support</span><span class="ticker-item">Automation Workflows</span>
+    <span class="ticker-item">ICT Support</span><span class="ticker-item">Web Development</span><span class="ticker-item">AI Agents</span><span class="ticker-item">Make &amp; Zapier</span><span class="ticker-item">Data Analysis</span><span class="ticker-item">SEO</span><span class="ticker-item">Digital Marketing</span><span class="ticker-item">Python</span><span class="ticker-item">Network Support</span><span class="ticker-item">Automation Workflows</span>
+  </div>
+</div>
+
+<section id="skills">
+  <div class="section-label">What I Do</div>
+  <h2 class="section-title">Skills &amp; Expertise</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal" style="--card-accent: #00e5a0;"><span class="skill-icon">🤖</span><h3>AI Automation</h3><p>Build intelligent AI agents and automated workflows that save hours of manual work. From CRM automation to lead pipelines.</p><div class="skill-tags"><span class="tag">Make.com</span><span class="tag">Zapier</span><span class="tag">AI Agents</span><span class="tag">Workflow Design</span></div></div>
+    <div class="skill-card reveal" style="--card-accent: #7c6aff;"><span class="skill-icon">🌐</span><h3>Web Development</h3><p>Design and build responsive, modern websites for businesses and startups. Clean code, fast performance.</p><div class="skill-tags"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">WordPress</span><span class="tag">Responsive</span></div></div>
+    <div class="skill-card reveal" style="--card-accent: #ff6a3d;"><span class="skill-icon">📊</span><h3>Data Analysis</h3><p>Transform raw data into actionable insights with dashboards, visualisations, and reports that drive decisions.</p><div class="skill-tags"><span class="tag">Python</span><span class="tag">Excel</span><span class="tag">Power BI</span><span class="tag">Pandas</span></div></div>
+    <div class="skill-card reveal" style="--card-accent: #00e5a0;"><span class="skill-icon">🔧</span><h3>ICT Support</h3><p>End-to-end technical support, troubleshooting, and network administration. Client-facing and hands-on.</p><div class="skill-tags"><span class="tag">Helpdesk</span><span class="tag">Networking</span><span class="tag">Windows/Linux</span><span class="tag">Active Directory</span></div></div>
+    <div class="skill-card reveal" style="--card-accent: #7c6aff;"><span class="skill-icon">📈</span><h3>SEO &amp; Digital Marketing</h3><p>Grow organic traffic and online presence through technical SEO, keyword strategy, and content optimisation.</p><div class="skill-tags"><span class="tag">On-Page SEO</span><span class="tag">Google Analytics</span><span class="tag">Content Strategy</span></div></div>
+    <div class="skill-card reveal" style="--card-accent: #ff6a3d;"><span class="skill-icon">🎓</span><h3>Education</h3><p>Bachelor of Information Technology (completed). Master's degree currently finishing. Police check held. Canberra-based.</p><div class="skill-tags"><span class="tag">B. IT</span><span class="tag">Master's (ongoing)</span><span class="tag">Police Check ✓</span></div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">My Work</div>
+  <h2 class="section-title">Featured Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card reveal"><div class="project-num">01</div><div class="project-type">AI Automation</div><h3>AI Agent Workflow — [Add Your Project Name]</h3><p>Automated workflow built with Make/Zapier including AI decision logic, data routing, and real-time notifications. Add your description here — what problem it solved, what tools you used, and the result.</p><div class="project-footer"><div class="project-stack"><span class="stack-tag">Make.com</span><span class="stack-tag">AI</span><span class="stack-tag">API</span></div><a href="#" class="project-link">View →</a></div></div>
+    <div class="project-card reveal"><div class="project-num">02</div><div class="project-type">Web Development</div><h3>Website Project — [Add Your Project Name]</h3><p>Responsive website designed and developed from scratch. Includes SEO optimisation, performance tuning, and mobile-first design. Add details of the client or project here.</p><div class="project-footer"><div class="project-stack"><span class="stack-tag">HTML/CSS</span><span class="stack-tag">JS</span><span class="stack-tag">SEO</span></div><a href="#" class="project-link">Live Site →</a></div></div>
+    <div class="project-card reveal"><div class="project-num">03</div><div class="project-type">Data Analysis</div><h3>Data Dashboard — [Add Your Project Name]</h3><p>Interactive data analysis project with visualisations. Cleaned raw datasets, identified trends, and presented insights through a visual dashboard. Replace with your actual project.</p><div class="project-footer"><div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">Pandas</span><span class="stack-tag">Power BI</span></div><a href="#" class="project-link">GitHub →</a></div></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label">Background</div>
+  <h2 class="section-title">Experience &amp; Education</h2>
+  <div class="timeline">
+    <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-date">2024 – Present</div><h3>ICT Support Engineer</h3><p class="timeline-company">Internship · Canberra, ACT</p><p class="timeline-desc">Technical support, network troubleshooting, helpdesk, and systems administration. Client-facing support in a professional IT environment.</p></div>
+    <div class="timeline-item reveal"><div class="timeline-dot purple"></div><div class="timeline-date">2022 – 2023</div><h3>Web Developer &amp; Digital Marketing</h3><p class="timeline-company">Internship · [Company Name]</p><p class="timeline-desc">Built and maintained websites, ran SEO campaigns, and executed digital marketing strategies. Worked on client projects from brief to delivery.</p></div>
+    <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-date">2023 – Present</div><h3>Master's Degree</h3><p class="timeline-company">[University Name] · Canberra</p><p class="timeline-desc">Postgraduate studies in IT. Expected completion [year].</p></div>
+    <div class="timeline-item reveal"><div class="timeline-dot purple"></div><div class="timeline-date">2020 – 2023</div><h3>Bachelor of Information Technology</h3><p class="timeline-company">[University Name] · Completed</p><p class="timeline-desc">Core studies in networking, software development, data management, and IT systems.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-content">
+    <div class="section-label" style="justify-content: center;">Let's Talk</div>
+    <h2 class="section-title">Open to Opportunities</h2>
+    <p style="color: var(--muted); font-size: 13px; max-width: 480px; margin: 0 auto 16px; line-height: 1.8;">Looking for part-time, casual, or full-time IT roles in Canberra. Available immediately.</p>
+    <a href="mailto:your@email.com" class="contact-email">your@email.com</a>
+    <div class="social-links">
+      <a href="#" class="social-link">LinkedIn</a>
+      <a href="#" class="social-link">GitHub</a>
+      <a href="#" class="social-link">Download CV</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 [Your Name] · Canberra, ACT</span>
+  <span style="color: var(--accent);">Available for hire ◆</span>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+  function animateRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animateRing); }
+  animateRing();
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => { entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); } }); }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
